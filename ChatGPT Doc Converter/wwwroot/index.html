@@ -13,28 +13,44 @@
     <section class="intro"><div class="eyebrow"><span class="spark">✳</span> AN AYAAN ORIGINAL</div><h1>Good chats deserve<br>a <span>place on paper.</span></h1><p class="lead">Turn one or more ChatGPT conversations into a document you can edit, save, and share.</p></section>
     <section class="workspace" aria-label="Conversation document builder">
       <div class="builder">
+        <div id="mode-picker" class="mode-picker">
+          <div class="section-heading"><div><span class="step">01</span><h2>How would you like to begin?</h2></div></div>
+          <p class="helper">Choose a fresh document or continue an existing Word file.</p>
+          <div class="mode-options"><button id="start-fresh" class="mode-card" type="button"><b>Start fresh</b><span>Create a new document from chats</span></button><button id="continue-existing" class="mode-card" type="button"><b>Continue</b><span>Add chats to a Word document</span></button></div>
+        </div>
+        <div id="builder-form" hidden>
+        <button id="change-mode" type="button" class="back-link">← Change start option</button>
+        <div id="continue-upload" hidden><label class="field-label" for="word-file">Choose a Word document to continue</label><input id="word-file" class="text-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="helper">Your new chats will be added after the existing document.</p></div>
+        <div id="conversation-entry" hidden>
         <div class="section-heading"><div><span class="step">01</span><h2>Add your conversations</h2></div><span class="count-pill" id="count-pill">0 added</span></div>
         <p class="helper">Paste a public ChatGPT share link. Add as many as you like.</p>
         <div id="link-list" class="link-list"></div>
         <button class="add-link" id="add-link" type="button"><span>＋</span> Add another link</button>
+        </div>
+        <div id="document-options" hidden>
         <div class="divider"></div>
         <div class="section-heading compact"><div><span class="step">02</span><h2>Make it yours</h2></div></div>
-        <label class="field-label" for="doc-title">Name for downloaded files</label><input id="doc-title" class="text-input" value="MukuPrint" maxlength="80" aria-label="Name for downloaded Word and PDF files">
-        <div class="spacing-head"><label class="field-label" for="spacing">Space between conversations</label><span class="spacing-value"><b id="spacing-label">24</b> pt</span></div>
-        <input id="spacing" class="range" type="range" min="0" max="72" step="4" value="24"><div class="range-captions"><span>Compact</span><span>Roomy</span></div>
-        <div class="divider lower"></div>
+        <label class="field-label" for="doc-title">Name for downloaded file</label><input id="doc-title" class="text-input" value="" maxlength="80" required aria-label="Name for downloaded Word file" placeholder="Enter a document name">
+        <div id="after-name" hidden>
         <div class="section-heading compact"><div><span class="step">03</span><h2>Choose what to include</h2></div></div>
         <div class="include-options">
           <label class="include-option"><span class="include-copy"><b>Copy input text</b><small>Include your messages and questions</small></span><input id="include-input-text" type="checkbox" checked><span class="switch-track"></span></label>
           <label class="include-option"><span class="include-copy"><b>Copy images</b><small>Embed images shown in the conversation</small></span><input id="include-images" type="checkbox" checked><span class="switch-track"></span></label>
-          <label class="include-option"><span class="include-copy"><b>Start each chat on a new page</b><small>Insert a page break between conversations</small></span><input id="page-break-between-chats" type="checkbox"><span class="switch-track"></span></label>
         </div>
-        <div class="image-scale-setting"><div class="spacing-head"><label class="field-label" for="image-scale">Image size</label><span class="spacing-value"><b id="image-scale-label">1.00</b>×</span></div><input id="image-scale" class="range" type="range" min="0.5" max="1.5" step="0.05" value="1"><div class="range-captions"><span>Smaller</span><span>Larger</span></div></div>
+        <div id="multi-chat-options" hidden>
+          <div class="spacing-head"><label class="field-label" for="spacing">Space before messages</label><span class="spacing-value"><b id="spacing-label">24</b> pt</span></div>
+          <input id="spacing" class="range" type="range" min="0" max="72" step="4" value="24"><div class="range-captions"><span>Compact</span><span>Roomy</span></div>
+          <label class="include-option multi-chat-page-break"><span class="include-copy"><b>Start each chat on a new page</b><small>Insert a page break between conversations</small></span><input id="page-break-between-chats" type="checkbox" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="image-scale-setting" id="image-scale-setting" hidden><div class="spacing-head"><label class="field-label" for="image-scale">Image size</label><span class="spacing-value"><b id="image-scale-label">1.00</b>×</span></div><input id="image-scale" class="range" type="range" min="0.5" max="1.5" step="0.05" value="1"><div class="range-captions"><span>Smaller</span><span>Larger</span></div></div>
         <div class="divider lower"></div>
-        <div class="section-heading compact"><div><span class="step">04</span><h2>Choose your format</h2></div></div>
-        <div class="format-options"><label class="format-card selected" id="word-card"><input type="radio" name="format" value="word" checked><span class="format-icon word-icon">W</span><span class="format-copy"><b>Word document</b><small>Edit it anytime</small></span><span class="radio-dot"></span></label><label class="format-card" id="pdf-card"><input type="radio" name="format" value="pdf"><span class="format-icon pdf-icon">▤</span><span class="format-copy"><b>PDF document</b><small>Ready to share</small></span><span class="radio-dot"></span></label></div>
+        <div class="section-heading compact"><div><h2>Choose your format</h2></div></div>
+        <div class="format-options"><label class="format-card" id="word-card"><input type="checkbox" name="format" value="word"><span class="format-icon word-icon">W</span><span class="format-copy"><b>Word document</b><small>Edit it anytime</small></span><span class="radio-dot"></span></label><label class="format-card" id="pdf-card" hidden><input type="checkbox" name="format" value="pdf"><span class="format-icon pdf-icon">▤</span><span class="format-copy"><b>PDF document</b><small>Ready to share</small></span><span class="radio-dot"></span></label></div>
         <button id="create-button" class="create-button" type="button"><span class="button-icon">✳</span> Create my document <span class="button-arrow">→</span></button>
-        <p class="fine-print"><span>✦</span> Word files are editable. PDFs download directly.</p>
+        <p class="fine-print"><span>✦</span> Select Word to download an editable document.</p>
+        </div>
+        </div>
+        </div>
       </div>
       <div class="preview-panel"><div class="preview-top"><div><span class="preview-kicker">LIVE PREVIEW</span><div class="preview-title" id="preview-name">MukuPrint</div></div><span class="preview-status"><i></i> READY</span></div>
         <div class="paper-wrap"><article class="paper" id="paper"><div class="paper-brand"><img class="paper-avatar" src="/mukuprint-profile.png" alt=""> MukuPrint <span class="paper-rule"></span></div><h2 class="paper-title" id="paper-title">MukuPrint</h2><div id="paper-content" class="paper-content"><div class="empty-preview"><div class="empty-icon">↳</div><b>Your conversations will appear here</b><span>Add a public ChatGPT link to get started.</span></div></div><div class="paper-footer"><span>Made with MukuPrint</span><span class="page-number">1</span></div></article></div>
@@ -42,7 +58,7 @@
         <div id="paste-fallback" class="paste-fallback" hidden><label for="pasted-chat">Paste the conversation text here</label><textarea id="pasted-chat" placeholder="Copy the conversation from ChatGPT, then paste it here…"></textarea><button id="use-pasted" type="button">Add pasted conversation →</button></div>
       </div>
     </section>
-    <section id="how-it-works" class="how"><div class="how-head"><span class="eyebrow">A LITTLE BIT OF MAGIC</span><h2>Three steps. One lovely document.</h2></div><div class="how-grid"><div><span class="how-num">01</span><h3>Drop in a link</h3><p>Use a public link from a ChatGPT conversation you’ve shared.</p></div><div><span class="how-num">02</span><h3>Set the spacing</h3><p>Choose how much breathing room you want between chats.</p></div><div><span class="how-num">03</span><h3>Take it with you</h3><p>Download an editable Word file or save a polished PDF.</p></div></div></section>
+    <section id="how-it-works" class="how"><div class="how-head"><span class="eyebrow">A LITTLE BIT OF MAGIC</span><h2>Three steps. One lovely document.</h2></div><div class="how-grid"><div><span class="how-num">01</span><h3>Drop in a link</h3><p>Use a public link from a ChatGPT conversation you’ve shared.</p></div><div><span class="how-num">02</span><h3>Set the spacing</h3><p>Choose how much room to leave after your messages.</p></div><div><span class="how-num">03</span><h3>Take it with you</h3><p>Download an editable Word file.</p></div></div></section>
   </main>
   <footer><a class="brand footer-brand" href="#"><img class="brand-avatar" src="/mukuprint-profile.png" alt=""><span>MukuPrint</span></a><span>Keep the conversations worth keeping.</span><span>Made for your next good idea <b>✳</b></span></footer>
   <script src="/app.js"></script>
